@@ -7,11 +7,6 @@ url: "https://kladde26.org"
 repository: ukslim/kladde26   # lets JEKYLL_ENV=production build locally
 lang: en-GB
 
-# jekyll-seo-tag reads `image` from the page, not the site, so the
-# link-preview card is applied to every page via `defaults` below.
-twitter:
-  card: summary_large_image
-
 # No theme gem: layouts and styles live in this repo.
 plugins:
   - jekyll-seo-tag
@@ -31,7 +26,20 @@ defaults:
       path: ""
     values:
       layout: default
-      image: /assets/og-image.jpg
+      # jekyll-seo-tag reads `image` from the page, not the site, so the
+      # link-preview card is applied to every page from here. Given an image
+      # it emits `twitter:card: summary_large_image` by default; declaring a
+      # site-wide `twitter:` block instead made it emit an empty `@` handle.
+      # Dimensions let a preview reserve the right space before the image
+      # loads; the alt text is read aloud where cards are announced.
+      image:
+        path: /assets/og-image.jpg
+        width: 1200
+        height: 630
+        alt: >-
+          An open notebook. The left page is covered in crossed-out words and
+          scribbled second thoughts; the right reads “Kladde 26 — Show your
+          workings”.
 
 highlighter: rouge
 markdown: kramdown
